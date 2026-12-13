@@ -1,15 +1,19 @@
 # Besinom
 
-Tahlilden tabağa kişisel beslenme rehberi. Kan tahlili, belirti ve alışkanlık bilgisini kaynağı görünen beslenme önceliklerine ve uygulanabilir bir menüye çevirir.
+Besinom, Türkçe ve çevrimdışı çalışabilen bir beslenme rehberi için açık kaynak referans uygulamasıdır. Kural tabanlı analiz, tarif seçimi ve kaynak gösterimi tarayıcıda incelenebilir ve yeniden kullanılabilir.
 
 - Herkese açık ve ücretsiz: reklam yok, üyelik yok, kart istenmez.
-- Analiz tamamen cihazda çalışır; girilen sağlık verisi sunucuya gönderilmez. Tek istisna isteğe bağlı "menümü pişirip getirin" formudur; o da sağlık verisi değil, yalnız iletişim bilgisi gönderir (aşağıda [Sunucuya bağlı parçalar](#sunucuya-bağlı-parçalar)).
+- Analiz motoru cihazda çalışır. Ayrı web teslimat formu, kullanıcı açıkça seçerse alerjen adlarını da isteğe ekleyebilir (bkz. [Sunucuya bağlı parçalar](#sunucuya-bağlı-parçalar)).
 - Kural tabanlı ve deterministiktir: aynı girdi her zaman aynı sonucu verir, her öneri kaynağıyla gösterilir.
-- iOS sürümü App Store'da yayında; aynı kod tarayıcıda da çalışır.
+- Bu depo tarayıcıda çalıştırılabilir bir referans uygulaması içerir; App Store sürümünün yayın hattı ayrıdır.
 
 > **Tıbbi uyarı.** Besinom tıbbi teşhis, tedavi ya da reçete sunmaz. Çıktılar olası beslenme öncelikleridir, hastalık tanısı değildir. Şikâyetiniz varsa hekime danışın.
 
-_English summary: Besinom is a free, offline-first Turkish nutrition guide that turns lab results, symptoms and habits into sourced nutrition priorities and a practical meal plan. All analysis runs on the device. Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md)._
+## For contributors
+
+Besinom is an Apache-2.0 reference implementation of a Turkish-language nutrition guide. Its rule-based analysis runs on the device without a model API or account. This repository contains the runnable web reference, recipe data and regression tests; it is not the App Store release pipeline. The optional web delivery flow is separate from the analysis and is not needed to run or test the reference locally.
+
+Run the checks with Node.js 22 (`npm run kontrol` and `npm test`). To try the web interface, run `python -m http.server 8080 --directory www` from the repository root and visit `http://localhost:8080`. Use synthetic inputs only. Please do not include any real health information in issues, screenshots, fixtures or pull requests. See the [contribution guide](CONTRIBUTING.md) for source and review requirements.
 
 ## Hızlı başlangıç
 
@@ -34,7 +38,7 @@ npm test          # analiz motoru ve güvenlik kuralı testleri
 
 Uygulamanın kendisi çevrimdışı çalışır, ama bazı bağlantılar yayındaki siteye (yemekhaneci.com.tr) gider ve bu depoda karşılığı yoktur:
 
-- **"Menümü pişirip getirin" formu.** Ad, telefon, ilçe/adres, kişi ve gün sayısını, kullanıcı onay kutusunu işaretleyip gönderirse `/api/v1/besinai-lead` adresine yollar. Tahlil, belirti ve analiz sonucu bu forma eklenmez. iOS uygulamasında form hiç gösterilmez; düğme doğrudan sitedeki formu açar. Bu uç nokta sitede çalışır; depodan yerel çalıştırınca form hata verir.
+- **"Menümü pişirip getirin" formu.** Ad, telefon, ilçe/adres, kişi ve gün sayısını, kullanıcı onay kutusunu işaretleyip gönderirse `/api/v1/besinai-lead` adresine yollar. Tahlil değerleri, belirtiler ve analiz sonucu bu forma eklenmez. Kullanıcı ayrıca “Alerjilerimi talebe ekle” kutusunu işaretlerse alerjen adları istek verisine eklenir; yapılandırılmışsa açılan WhatsApp mesaj taslağında da yer alabilir. iOS uygulamasında form hiç gösterilmez; düğme doğrudan sitedeki formu açar. Bu uç nokta sitede çalışır; depodan yerel çalıştırınca form hata verir.
 - **Üst menü ve yasal metin bağlantıları** (Kalori Hesapla, Rehberler, Nasıl çalışır?, Aydınlatma Metni) sitedeki sayfalara gider.
 
 Kendi kopyanızı yayınlıyorsanız bu bağlantıları kendi adresinizle değiştirin ya da kaldırın.
@@ -96,7 +100,9 @@ Hata bildirimi, yeni tarif, kaynak güncellemesi, çeviri ve kod katkısı kabul
 
 Başlamak için uygun bilinen eksikler:
 
-- Arayüz yalnız Türkçe.
+- Erişilebilirlik: sentetik bir örnekle, dar ekranda ve yalnız klavyeyle gezilemeyen bir adımı belgeleyin.
+- Test kapsamı: sentetik girdilerle çevrimdışı açılış veya aynı girdinin aynı analiz sonucunu üretmesi için bir regresyon testi önerin.
+- Veri ve belgeler: tarif kaynağı ile ilgili veri satırı arasındaki izlenebilirliği iyileştirin veya İngilizce katkı yönergelerini geliştirin.
 
 ## Lisans ve marka
 
